@@ -67,7 +67,12 @@ namespace Kontrolno2
         static Student ReadStudent()
         {
             Console.WriteLine("Факултетен номер: ");
-            int number = Convert.ToInt32(Console.ReadLine());
+            int number;
+
+            while(!int.TryParse(Console.ReadLine(),out number))
+            {
+                Console.Write("Невалиден факултетен номер. Въведи отново: ");
+            }
 
             Console.Write("Име: ");
             string name = Console.ReadLine();
@@ -83,7 +88,6 @@ namespace Kontrolno2
             while(count < 1)
             {
                 Console.Write("Броят трябва да е поне 1. Въведи отново: ");
-                count = Convert.ToInt32(Console.ReadLine());
             }
             
             
@@ -97,6 +101,7 @@ namespace Kontrolno2
                 while (!int.TryParse(Console.ReadLine(), out grade) || grade < 2 || grade > 6)
                 {
                     Console.Write("Невалидна оценка. Въведи цяло число от 2 до 6: ");
+               
                 }
 
                 grades[i] = grade;
